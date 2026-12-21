@@ -1,0 +1,25 @@
+[hidden],body:not(.ready53)>.topbar,body:not(.ready53)>.sidebar,body:not(.ready53)>main{display:none!important}
+#gate{min-height:100dvh;display:grid;align-items:center;padding:clamp(18px,6vw,120px);background:linear-gradient(90deg,#070910d9,transparent)}
+.login53,#account53{color:#f6eedf;background:#0d1018eb;border:1px solid #9c845959;border-radius:22px;padding:clamp(20px,4vw,42px);backdrop-filter:blur(14px);box-shadow:0 24px 70px #0006}
+.login53{max-width:460px}.login53 h1,#account53 h2{font:normal clamp(36px,4vw,54px)/1 Georgia,serif;margin:17px 0 24px}.login53 em{color:#edca95}
+.login53 p,#account53 p,.login53 label{color:#c7c8d2;font-size:14px;line-height:1.55}
+#account53{margin:auto;width:min(94vw,640px);max-height:90dvh;overflow:auto}
+#account53::backdrop{background:#05060ac9}#account53 h2{font-size:32px}#account53 hr{margin:24px 0;border:0;border-bottom:1px solid #ffffff22}
+#gate button,#gate input:not([type=checkbox]),#account53 input,#account53 textarea{display:block;width:100%;margin:8px 0 12px}
+#gate input[type=checkbox]{width:18px;vertical-align:middle}
+#gate button,#account53 button{min-height:42px}#gate .primary{margin-top:19px}
+#info53:not(:empty),#error53:not(:empty){color:#ffdd99;position:sticky;bottom:0;padding:12px;background:#211d18;border-radius:10px}
+#accountButton{width:100%;text-align:left;margin:8px 0;border-color:#a9906655}#badge53{display:block;color:#eac892;font-size:12px}
+#catalog53{white-space:pre-line;overflow-wrap:anywhere}#catalog53 button{display:block;margin:12px 0}
+.motion-controls{display:flex;flex-wrap:wrap;gap:8px}.motion-controls [aria-pressed=true]{border-color:#eac892;color:#eac892}
+@keyframes rise53{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+body[data-motion=cinematic] section.active,body[data-motion=cinematic] .intro52{animation:rise53 .55s ease-out}
+body[data-motion=cinematic] #observatory-world .world-layer{transition:opacity 1.4s,transform 14s ease-out}
+body[data-motion=cinematic] #observatory-world .visible{transform:scale(1.05)}
+body[data-motion=balanced] section.active,.login53{animation:rise53 .28s ease-out}
+}
+body[data-motion=minimal] *,body[data-motion=minimal] *:before,body[data-motion=minimal] *:after{animation:none!important;transition:none!important}
+body[data-motion-paused=true] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){#gate{padding:16px}.login53{margin:auto}.login53 p,.login53 label{font-size:13px}}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Physics Hub · Mission Control</title><meta name="robots" content="noindex"><link rel="icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}body{color:#ede7dc;background:radial-gradient(ellipse at 15% 0,#182338,transparent 55%),#090b10;font:16px/1.5 system-ui;margin:0;padding:5vw}main{max-width:980px;margin:auto}
+h1,h2{font:normal 2.2rem Georgia;margin:10px 0 22px}h1{font-size:clamp(36px,7vw,70px)}h2{font-size:26px}small{color:#e5c28d;letter-spacing:2px}p,label{color:#bec6d2;display:block;margin:12px 0}button,input,textarea{font:inherit;border-radius:9px;padding:12px;color:inherit;background:#151b24;border:1px solid #3c4351}input,textarea{display:block;width:100%;margin:6px 0}button{background:#ecd0a1;color:#1c170e;cursor:pointer}button:disabled{opacity:.5}button+button{margin-left:8px;background:#151b24;color:inherit}
+form,article{padding:clamp(18px,4vw,34px);border:1px solid #333744;background:#11151df2;border-radius:20px;margin:16px 0;overflow-wrap:anywhere}
+#login{max-width:450px}#msg{position:sticky;top:0;background:#151b24;color:#ffdd99;z-index:1;white-space:pre-wrap}#msg:not(:empty){padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:15px}.line{padding:14px 0;white-space:pre-wrap;border-bottom:1px solid #343945}
+</style></head><body><main>
+<small>✴ &nbsp; PHYSICS HUB &nbsp; / &nbsp; 5.3 RC1</small><h1>Mission Control</h1><div id="msg" role="status"></div>
+<form id="login"><h2>Maintainer sign-in</h2><label>Email<input type=email autocomplete=username id="email" required></label><label>Password<input type=password autocomplete=current-password id="pw" required></label><button>Sign in</button></form>
+<div id="desk" hidden><button id="refresh">Refresh</button><button id="out">Sign out</button>
+<div class="grid">
+<article><h2>Shared snapshots</h2><p>Each student chooses when to send a summary and can remove it. Refresh to see current sharing.</p><div id="summaries"></div></article>
+<article><h2>Feedback</h2><p>Latest 50 messages sent from the app</p><div id="messages"></div></article></div>
+<article><h2>Published content</h2><div id="published"></div></article>
+<div class="grid">
+<form id="pack"><h2>Publish a pack</h2><label>Pack title<input required id="pt" maxlength=120></label><label>Question file<input required type=file accept=".json" id="file"></label><p>Upload only a reviewed question pack. A higher version replaces the current catalog entry.</p><button>Review &amp; publish</button></form>
+<form id="release"><h2>Announce a release</h2><label>Version<input required id="version" placeholder="5.3.0" pattern="[0-9]+[.][0-9]+[.][0-9]+"></label><label>Title<input required id="rt" maxlength=120></label><label>Changes<textarea required rows=4 id="notes" maxlength=2000></textarea></label><p>Publish the tested site on GitHub first. This publishes a notice only.</p><button>Publish notice</button></form></div>
+</div></main><script src="./api.js"></script><script src="./mission.js"></script></body></html>
