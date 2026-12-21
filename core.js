@@ -894,7 +894,12 @@ function welcome52(step=0){
  let d=$('welcome52');
  if(!d){d=document.createElement('dialog');d.id='welcome52';document.body.append(d);d.oncancel=ev=>{ev.preventDefault();welcome52(3)}}
  if(step===3){state.welcome52=true;save();d.close();return}
- const [title,body]=[['Hey, '+Hub.nick()+'.','What started as a little study website got slightly out of hand.'],['A little something for your big ambitions.','I know how much this means to you, so I wanted to make the journey a little easier, in whatever way I could.'],['It’s yours now, '+Hub.name()+'.','I hope you enjoy using it as much as I enjoyed making it.']][step];
+ const personal=Hub.name()==='Pridhi'&&Hub.nick()==='Piddi';
+ const [title,body]=(personal?[
+ ['Hey, '+Hub.nick()+'.','What started as a little study website got slightly out of hand.'],
+ ['A little something for your big ambitions.','I know how much this means to you, so I wanted to make the journey a little easier, in whatever way I could.'],
+ ['It’s yours now, '+Hub.name()+'.','I hope you enjoy using it as much as I enjoyed making it. And yes, I may have gotten slightly carried away.']
+ ]:[['Hey, '+Hub.nick()+'.','Welcome to your physics study workspace.'],['Build your understanding.','Explore guided lessons, practice problems and your study roadmap.'],['Your observatory awaits.','Study at your own pace, online or offline.']])[step];
  d.innerHTML=`<div class="sky"></div><div class="intro52"><div class=eyebrow>Physics Hub &nbsp; / &nbsp; 0${step+1} of 03</div><h1>${esc(title)}</h1><p>${body}</p><div class=row><button class=primary onclick="welcome52(${step+1})">${step===2?'Enter your observatory':'Continue →'}</button>${step<2?'<button onclick="welcome52(3)">Skip</button>':''}</div></div>`;
  if(!d.open)d.showModal();d.querySelector('button').focus()
 }

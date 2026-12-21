@@ -1,5 +1,5 @@
 'use strict';
-const base=self.registration.scope,prefix='physics-hub:'+base+':',version=prefix+'5.3-rc1.1';
+const base=self.registration.scope,prefix='physics-hub:'+base+':',version=prefix+'5.3.1';
 const files=['index.html','core.js','hub.css','world.js','motion.js','api.js','store.js','student.js','manifest.webmanifest','icon-192.png','icon-512.png'].map(path=>new URL(path,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(x=>new Request(x,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

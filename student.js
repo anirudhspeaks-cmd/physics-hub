@@ -160,7 +160,7 @@ const Hub=(()=>{
  task('feedback53',async()=>{
   const title=$('subject53').value.trim(),message=$('message53').value.trim();
   if(!title||!message)throw Error('Enter a subject and message.');
-  await api('feedback',{user_id:id,category:$('category53').value,title,message,app_version:'5.3.0-rc1'});
+  await api('feedback',{user_id:id,category:$('category53').value,title,message,app_version:'5.3.1'});
   $('feedback53').reset();info('Feedback sent.')
  },'onsubmit');
  task('logout53',async()=>{
@@ -187,6 +187,7 @@ const Hub=(()=>{
    if(logged){
     const profile=(await api('profiles?id=eq.'+id+'&select=display_name,preferences,target_date'))[0];
     record.identity=profile||{};
+    $('error53').textContent='Welcome, '+nick()+'. Opening your observatory…';
     if(!local&&profile){
      record.data.profile.degree=profile.preferences?.degree||'Physics';
      record.data.profile.dates=[profile.target_date||'','',''];
