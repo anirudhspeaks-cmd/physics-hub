@@ -160,7 +160,7 @@ const Hub=(()=>{
  task('feedback53',async()=>{
   const title=$('subject53').value.trim(),message=$('message53').value.trim();
   if(!title||!message)throw Error('Enter a subject and message.');
-  await api('feedback',{user_id:id,category:$('category53').value,title,message,app_version:'5.3.1'});
+  await api('feedback',{user_id:id,category:$('category53').value,title,message,app_version:'5.4.0'});
   $('feedback53').reset();info('Feedback sent.')
  },'onsubmit');
  task('logout53',async()=>{
